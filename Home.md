@@ -1,1 +1,1 @@
-Welcome to the CUDA wiki!
+Welcome to the general CUDA programming wiki!
