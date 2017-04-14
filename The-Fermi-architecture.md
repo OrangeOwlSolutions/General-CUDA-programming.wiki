@@ -9,3 +9,11 @@ A GigaThread globlal scheduler distributes thread blocks to SM thread schedulers
 The host interface connects the GPU to the CPU via a PCI-Express v2 bus (peak transfer rate of 8GB/s).
 
 _DRAM_: supported up to 6GB of GDDR5 DRAM memory thanks to the 64-bit addressing capability (see Memory Architecture section). 
+
+_Clock frequency_: 1.5GHz (not released by NVIDIA, but estimated by Insight 64).
+
+_Peak performance_: 1.5 TFlops
+
+_Global memory clock_: 2GHz.
+
+_DRAM bandwidth_: 192GB/s. 
