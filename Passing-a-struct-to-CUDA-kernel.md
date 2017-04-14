@@ -1,5 +1,3 @@
-**A thing to care about when passing a struct to a CUDA kernel**
-
 Structures can be passed by values to CUDA kernels. However, some care should be devoted to set up a proper destructor since the destructor is called at exit from the kernel.
 
 Consider the example at ```passStructToKernel.cu``` with the uncommented destructor and do not pay too much attention on what the code actually does. If you run that code, you will receive the following output
