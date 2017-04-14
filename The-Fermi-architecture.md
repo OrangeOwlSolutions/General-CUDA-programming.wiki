@@ -17,3 +17,5 @@ _Peak performance_: 1.5 TFlops
 _Global memory clock_: 2GHz.
 
 _DRAM bandwidth_: 192GB/s. 
+
+**_1.2. Streaming Multiprocessor (SM)_**
