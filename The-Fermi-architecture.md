@@ -22,4 +22,12 @@ _DRAM bandwidth_: 192GB/s.
 
 Each SM (see Fig. 2) features 32 single-precision CUDA cores, 16 load/store units, four Special Function Units (SFUs), a 64KB block of high speed on-chip memory (see L1+Shared Memory subsection) and an interface to the L2 cache (see L2 Cache subsection).
 
-![](http://www.geeks3d.com/public/jegx/201001/fermi_gt100_sm.jpg)
+![Fig.*2. The Fermi SM](http://www.geeks3d.com/public/jegx/201001/fermi_gt100_sm.jpg)
+
+_1.2.A. Load/Store Units_
+
+Allow source and destination addresses to be calculated for 16 threads per clock. Load and store the data from/to cache or DRAM. Data can be converted from one format to another (for example, from integer to floating point or vice-versa) as it passes between DRAM and the core registers at the full rate. These formatting and converting features are examples of optimizations unique to GPUs. They are not worthwhile to be implemented in general-purpose CPUs, but for GPUs they will be used sufficiently often to justify their inclusion.
+
+_1.2.B. Special Functions Units (SFUs)_
+
+Execute transcendental instructions such as sin, cosine, reciprocal, and square root. The device intrinsics (e.g., __log2f(), __sinf(), __cosf()) expose in hardware the instructions implemented by the SFU. The hardware implementation is based on quadratic interpolation in ROM tables using fixed-point arithmetic, as described in [5].
