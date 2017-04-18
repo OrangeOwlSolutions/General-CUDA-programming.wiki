@@ -35,3 +35,18 @@ Execute transcendental instructions such as ```sin```, ```cosine```, reciprocal,
 If ```-ffast-math``` is passed to ```nvcc```, it will automatically use the intrinsic versions of the transcendentals, they have to be called explicitly.
 
 Four of these operations can be issued per cycle in each SM. The SFU pipeline is decoupled from the dispatch unit, allowing the dispatch unit to issue to other execution units while the SFU is occupied. It should be noticed that CUDA intrinsics rarely map to a single SFU instruction, but usually map to sequences of multiple SFU and non-SFU instructions. Different GPU have different throughputs for the various operations involved, so if one needs to know the throughput of a particular intrinsic on a particular GPU it would be best to simply measure it. The performance of single-precision intrinsics can also vary with compilation mode, in particular ```-ftz={true|false}```.
+
+# 3. CUDA core
+
+A CUDA core handles integer and floating point operations (see Fig. ```3```).
+
+![Fig.*3. The Fermi core.](http://images.anandtech.com/doci/7793/cudacore.jpg)
+
+## 3.A. Integer Arithmetic Logic Unit (ALU)
+
+Supports full ```32-bit``` precision for all usual mathematical and logical instructions, including multiplication, consistent with standard programming language requirements. It is also optimized to efficiently support ```64-bit``` and extended precision operations. 
+
+## 3.B. Floating Point Unit (FPU)
+
+Implements the new IEEE 754-2008 floating-point standard, providing the fused multiply-add (FMA) instruction (see Fused Multiply-Add subsection) for both single and double precision arithmetics. Up to ```16``` double precision fused multiply-add operations can be performed per SM, per clock.
+
