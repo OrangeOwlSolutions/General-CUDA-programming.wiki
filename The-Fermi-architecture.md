@@ -1,6 +1,6 @@
 # 1. Overview and characteristics 
 
-Fermi Graphic Processing Units (GPUs) feature 3.0 billion transistors and a schematic is sketched in Fig. 1.
+Fermi Graphic Processing Units (GPUs) feature ```3.0``` billion transistors and a schematic is sketched in Fig. 1.
 
 ![Fig.*1. The Fermi architecture](https://github.com/OrangeOwlSolutions/General-CUDA-programming/blob/master/fermi_block_diagram.png)
 
