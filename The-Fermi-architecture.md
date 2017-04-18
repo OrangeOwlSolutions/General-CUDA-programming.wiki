@@ -12,7 +12,7 @@ _DRAM_: supported up to 6GB of GDDR5 DRAM memory thanks to the 64-bit addressing
 
 _Clock frequency_: 1.5GHz (not released by NVIDIA, but estimated by Insight 64).
 
-_Peak performance_: 1.5 TFlops
+_Peak performance_: the Tesla C2070 card has peak performance of 1030Gflops in single precision and 515Gflops in double precision arithmetics.
 
 _Global memory clock_: 2GHz.
 
