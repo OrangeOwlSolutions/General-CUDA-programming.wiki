@@ -31,3 +31,7 @@ Allow source and destination addresses to be calculated for ```16``` threads per
 ## 2.B. Special Functions Units (SFUs)
 
 Execute transcendental instructions such as ```sin```, ```cosine```, reciprocal, and square root. The device intrinsics (e.g., ```__log2f()```, ```__sinf()```, ```__cosf()```) expose in hardware the instructions implemented by the SFU. The hardware implementation is based on quadratic interpolation in ROM tables using fixed-point arithmetic, as described in [5].
+
+If ```-ffast-math``` is passed to ```nvcc```, it will automatically use the intrinsic versions of the transcendentals, they have to be called explicitly.
+
+Four of these operations can be issued per cycle in each SM. The SFU pipeline is decoupled from the dispatch unit, allowing the dispatch unit to issue to other execution units while the SFU is occupied. It should be noticed that CUDA intrinsics rarely map to a single SFU instruction, but usually map to sequences of multiple SFU and non-SFU instructions. Different GPU have different throughputs for the various operations involved, so if one needs to know the throughput of a particular intrinsic on a particular GPU it would be best to simply measure it. The performance of single-precision intrinsics can also vary with compilation mode, in particular ```-ftz={true|false}```.
