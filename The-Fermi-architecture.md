@@ -19,3 +19,6 @@ _Global memory clock_: 2GHz.
 _DRAM bandwidth_: 192GB/s. 
 
 **_1.2. Streaming Multiprocessor (SM)_**
+
+Each SM (see Fig. 2) features 32 single-precision CUDA cores, 16 load/store units, four Special Function Units (SFUs), a 64KB block of high speed on-chip memory (see L1+Shared Memory subsection) and an interface to the L2 cache (see L2 Cache subsection).
+
