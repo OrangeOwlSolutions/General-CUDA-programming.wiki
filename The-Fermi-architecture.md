@@ -22,4 +22,4 @@ _DRAM bandwidth_: 192GB/s.
 
 Each SM (see Fig. 2) features 32 single-precision CUDA cores, 16 load/store units, four Special Function Units (SFUs), a 64KB block of high speed on-chip memory (see L1+Shared Memory subsection) and an interface to the L2 cache (see L2 Cache subsection).
 
-![](https://www.google.it/search?q=fermi+streaming+multiprocessor+immagini&rlz=1C1AVNE_enIT696IT707&tbm=isch&imgil=yy_PFi3-sOCYJM%253A%253BPMWHxDss_jl_FM%253Bhttp%25253A%25252F%25252Fwww.geeks3d.com%25252F20100318%25252Ftips-what-is-a-texture-processor-cluster-or-tpc%25252F&source=iu&pf=m&fir=yy_PFi3-sOCYJM%253A%252CPMWHxDss_jl_FM%252C_&usg=__D3mfzbilHDZC-QztFjTjhCIBVTs%3D)
+![](http://www.geeks3d.com/public/jegx/201001/fermi_gt100_sm.jpg)
