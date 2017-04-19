@@ -87,6 +87,64 @@ Most instructions can be dual issued; two integer instructions, two floating ins
 
 Double precision instructions do not support dual dispatch with any other operation.
 
-![Fig.*7. Illustrating the dual warp scheduler](https://www.dropbox.com/s/d7914b8jv3twvp8/Warp_scheduling_v1.png?dl=0)
+![Fig.*7. Illustrating the dual warp scheduler.](https://www.dropbox.com/s/d7914b8jv3twvp8/Warp_scheduling_v1.png?dl=0)
 
 In each cycle, a total of ```32``` instructions can be dispatched from one or two warps to these blocks. It takes two cycles for the ```32``` instructions in each warp to execute on the cores or load/store units. A warp of ```32``` special-function instructions is issued in a single cycle but takes eight cycles to complete on the four SFUs (see Fig. ```8```).
+
+![Fig.*8. Issuing of the instructions to the execution blocks.](https://www.dropbox.com/s/d7914b8jv3twvp8/Warp_scheduling_v1.png?dl=0)
+
+# 7. Context switching
+
+Fermi supports concurrent kernel execution, where different kernels of the same application context can execute on the GPU at the same time. Concurrent kernel execution allows programs that execute a number of small kernels to utilize the whole GPU. For example, a program may invoke a fluids solver and a rigid body solver which, if executed sequentially, would use only half of the available thread processors. On the Fermi architecture, different kernels of the same CUDA context can execute concurrently, allowing maximum utilization of GPU resources. Kernels from different application contexts can still run sequentially with great efficiency thanks to the improved context switching performance.
+
+Switching from one application to another takes just ```25``` microseconds. This time is short enough that a Fermi GPU can still maintain high utilization even when running multiple applications, like a mix of compute code and graphics code. Efficient multitasking is important for consumers (e.g., for video games using physics-based effects) and professional users (who often need to run computationally intensive simulations and simultaneously visualize the results). As mentioned, this switching is managed by the GigaThread hardware thread scheduler.
+
+# 8. Memory
+
+The memory hierarchy for the Fermi architecture is illustrated in Fig. 9. 
+
+L1 cache per SM and unified L2 cache that services all operations (load, store and texture).
+Register files, shared memories, L1 caches, L2 cache, and DRAM memory are Error Correcting Code (see subsection on the Error Correcting Code) protected.
+
+![Fig.*9. The Fermi memory hierarchy.](http:\\sss.sss)
+
+## 8.A Registers
+
+Each SM has ```32KB``` of registers. Each thread has access to its own registers and not those of other threads. The maximum number of registers that can be used by a CUDA kernel is ```63```. The number of available registers degrades gracefully from ```63``` to ```21``` as the workload (and hence resource requirements) increases by number of threads. Registers have a very high bandwidth: about ```8,000 GB/s```.
+
+## 8.B L1 + Shared Memory
+
+On-chip memory that can be used either to cache data for individual threads (register spilling/L1 cache) and/or to share data among several threads (shared memory). 
+This ```64 KB``` memory can be configured as either ```48 KB``` of shared memory with ```16 KB``` of L1 cache, or ```16 KB``` of shared memory with ```48 KB``` of L1 cache.
+Prior generation GPUs spilled registers directly to DRAM, increasing access latency. Also, shared memory enables threads within the same thread block to cooperate, facilitates extensive reuse of on-chip data, and greatly reduces off-chip traffic.
+Shared memory is accessible by the threads in the same thread block. It provides low-latency access (```10-20``` cycles) and very high bandwidth (```1,600 GB/s```) to moderate amounts of data (such as intermediate results in a series of calculations, one row or column of data for matrix operations, a line of video, etc.). Because the access latency to this memory is also completely predictable, algorithms can be written to interleave loads, calculations, and stores with maximum efficiency.
+
+Algorithms for which data addresses are not known in advance, as physics solvers, ray tracing and sparse matrix multiplication especially benefit from this cache hierarchy level.
+
+
+## 8.C. Local memory
+
+Local memory is meant as a memory location used to hold “spilled” registers. Register spilling occurs when a thread block requires more register storage than is available on an SM. Pre-Fermi GPUs spilled registers to global memory, causing a dramatic drop in performance. Compute ```>=2.0``` devices spill registers to the L1 cache, which minimizes the performance impact of register spills. Register spilling increases the importance of the L1 cache. Pressure from register spilling and the stack (which consume L1 storage) can increase the cache miss rate by data eviction.
+Local memory is used only for some automatic variables (which are declared in the device code without any of the ```__device__```, ```__shared__```, or ```__constant__``` qualifiers). Generally, an automatic variable resides in a register except for the following:
+* Arrays that the compiler cannot determine are indexed with constant quantities;
+* Large structures or arrays that would consume too much register space;
+Any variable the compiler decides to spill to local memory when a kernel uses more registers than are available on the SM. The nvcc compiler reports total local memory usage per kernel (lmem) when compiling with the ```–ptxas-options=-v``` option.
+
+## 8.D L2 cache
+
+```768 KB``` unified L2 cache, shared among the ```16 SMs```, that services all load and store from/to global memory, including copies to/from CPU host, and also texture requests. As an example, if one copies ```512KB``` from CPU to GPU, those data will reside both in the global memory and in L2; a kernel needing those data immediately after the CPU->GPU copy will find them in L2. The L2 cache is thus the memory where the SMs can exchange the data with high speed.
+The L2 cache subsystem also implements atomic operations, used for managing access to data that must be shared across thread blocks or even kernels. 
+
+Filter and convolution kernels that require multiple SMs to read the same data benefit from this cache hierarchy level.
+
+## 8.D Global memory
+
+Accessible by all threads as well as host (CPU). High latency (```400-800``` cycles).
+
+## 8.E Error Correcting Code
+
+The Fermi architecture supports the Error Correcting Code (ECC) based protection of data in memory. ECC was requested by GPU computing users to enhance data integrity in high performance computing environments. ECC is a highly desired feature in areas such as medical imaging and large-scale cluster computing.
+Naturally occurring radiation can cause a bit stored in memory to be altered, resulting in a soft error. ECC technology detects and corrects single-bit soft errors before they affect the system. Because the probability of such radiation induced errors increase linearly with the number of installed systems, ECC is an essential requirement in large cluster installations.
+Fermi supports Single-Error Correct Double-Error Detect (SECDED) ECC codes that correct any single bit error in hardware as the data is accessed. In addition, SECDED ECC ensures that all double bit errors and many multi-bit errors are also be detected and reported so that the program can be re-run rather than being allowed to continue executing with bad data.
+ECC checkbit fetches from DRAM necessarily consume some amount of DRAM bandwidth, resulting in performance difference between ECC-enabled and ECC-disabled operations. The effect is of course more relevant for memory bound applications.
+Register files, shared memories, L1 cache, L2 cache and DRAM memory are protected by a Single-Error Correct Double-Error Detect (SECDED) ECC code.
