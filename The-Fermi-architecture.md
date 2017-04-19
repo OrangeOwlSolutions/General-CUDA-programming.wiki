@@ -77,10 +77,16 @@ Each SM can issue instructions consuming any two of the four green execution col
 
 Note that ```64-bit``` floating point operations consume both the first two execution columns. This implies that an SM can issue up to ```32``` single-precision (```32-bit```) floating point operations or 16 double-precision (```64-bit```) floating point operations at a time. 
 
+![Fig. 6. Relevant to warp scheduling.](https://upload.wikimedia.org/wikipedia/commons/1/1d/Fermi.svg)
+
 ## 6.A Dual Warp Scheduler
 
 Threads are scheduled in groups of ```32``` threads called warps. Each SM features two warp schedulers (Fig. ```7```) and two instruction dispatch units, allowing two warps to be issued and executed concurrently. The dual warp scheduler selects two warps, and issues one instruction from each warp to a group of ```16``` cores, ```16``` load/store units, or ```4``` SFUs.
+
 Most instructions can be dual issued; two integer instructions, two floating instructions, or a mix of integer, floating point, load, store, and SFU instructions can be issued concurrently.
+
 Double precision instructions do not support dual dispatch with any other operation.
+
+
 
 In each cycle, a total of ```32``` instructions can be dispatched from one or two warps to these blocks. It takes two cycles for the ```32``` instructions in each warp to execute on the cores or load/store units. A warp of ```32``` special-function instructions is issued in a single cycle but takes eight cycles to complete on the four SFUs (see Fig. ```8```).
