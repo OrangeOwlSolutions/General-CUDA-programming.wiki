@@ -60,8 +60,27 @@ A FMA counts as two operations when estimating performance, resulting in a peak 
 
 ![Fig.*5. Fused Multiply-Add (FMA) instruction.](http://www.orangeowlsolutions.com/5d45f44/oos/wp-content/uploads/2013/03/Fig5.png)
 
-#5 5. Rounding and subnormal numbers
+# 5. Rounding and subnormal numbers
 
 Subnormal numbers are small numbers that lie between zero and the smallest normalized number of a given floating point number system.
 In the Fermi architecture, single precision floating point instructions support subnormal numbers by default in hardware, allowing values to gradually underflow to zero with no performance penalty, as well as all four ```IEEE 754-2008``` rounding modes (nearest, zero, positive infinity, and negative infinity). 
+
 This is a relevant point since prior generation GPUs flushed subnormal operands and results to zero, incurring in losses of accuracy and CPUs typically perform subnormal calculations in exception-handling software, taking thousands of cycles. 
+
+# 6. Warp scheduling 
+
+The Fermi architecture uses a two-level, distributed thread scheduler. 
+
+The GigaThread engine schedules thread blocks to various SMs, while at the SM level, each warp scheduler distributes warps of 32 threads to its execution units.
+
+Each SM can issue instructions consuming any two of the four green execution columns shown in the schematic Fig. ```6```. For example, the SM can mix ```16``` operations from the ```16``` first column cores with ```16``` operations from the ```16``` second column cores, or ```16``` operations from the load/store units with four from SFUs, or any other combinations the program specifies. 
+
+Note that ```64-bit``` floating point operations consume both the first two execution columns. This implies that an SM can issue up to ```32``` single-precision (```32-bit```) floating point operations or 16 double-precision (```64-bit```) floating point operations at a time. 
+
+## 6.A Dual Warp Scheduler
+
+Threads are scheduled in groups of ```32``` threads called warps. Each SM features two warp schedulers (Fig. ```7```) and two instruction dispatch units, allowing two warps to be issued and executed concurrently. The dual warp scheduler selects two warps, and issues one instruction from each warp to a group of ```16``` cores, ```16``` load/store units, or ```4``` SFUs.
+Most instructions can be dual issued; two integer instructions, two floating instructions, or a mix of integer, floating point, load, store, and SFU instructions can be issued concurrently.
+Double precision instructions do not support dual dispatch with any other operation.
+
+In each cycle, a total of ```32``` instructions can be dispatched from one or two warps to these blocks. It takes two cycles for the ```32``` instructions in each warp to execute on the cores or load/store units. A warp of ```32``` special-function instructions is issued in a single cycle but takes eight cycles to complete on the four SFUs (see Fig. ```8```).
