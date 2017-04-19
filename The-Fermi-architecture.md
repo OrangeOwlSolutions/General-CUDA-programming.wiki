@@ -58,4 +58,4 @@ A FMA counts as two operations when estimating performance, resulting in a peak 
 
 ![Fig.*4. Multiply-Add (MAD) instruction.](http://www.appuntidigitali.it/site/wp-content/uploads/madd.jpg)
 
-![http://www.orangeowlsolutions.com/5d45f44/oos/wp-content/uploads/2013/03/Fig5.png](Fig.*5. Fused Multiply-Add (FMA) instruction.)
+![Fig.*5. Fused Multiply-Add (FMA) instruction.](http://www.orangeowlsolutions.com/5d45f44/oos/wp-content/uploads/2013/03/Fig5.png)
