@@ -59,3 +59,9 @@ A FMA counts as two operations when estimating performance, resulting in a peak 
 ![Fig.*4. Multiply-Add (MAD) instruction.](http://www.orangeowlsolutions.com/5d45f44/oos/wp-content/uploads/2013/03/Fig4.png)
 
 ![Fig.*5. Fused Multiply-Add (FMA) instruction.](http://www.orangeowlsolutions.com/5d45f44/oos/wp-content/uploads/2013/03/Fig5.png)
+
+#5 5. Rounding and subnormal numbers
+
+Subnormal numbers are small numbers that lie between zero and the smallest normalized number of a given floating point number system.
+In the Fermi architecture, single precision floating point instructions support subnormal numbers by default in hardware, allowing values to gradually underflow to zero with no performance penalty, as well as all four ```IEEE 754-2008``` rounding modes (nearest, zero, positive infinity, and negative infinity). 
+This is a relevant point since prior generation GPUs flushed subnormal operands and results to zero, incurring in losses of accuracy and CPUs typically perform subnormal calculations in exception-handling software, taking thousands of cycles. 
