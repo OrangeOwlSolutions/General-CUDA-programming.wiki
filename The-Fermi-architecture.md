@@ -1,33 +1,3 @@
-#container {
-    text-align: center;
-}
-a, figure {
-    display: inline-block;
-}
-figcaption {
-    margin: 10px 0 0 0;
-    font-variant: small-caps;
-    font-family: Arial;
-    font-weight: bold;
-    color: #bb3333;
-}
-figure {
-    padding: 5px;
-}
-img:hover {
-    transform: scale(1.1);
-    -ms-transform: scale(1.1);
-    -webkit-transform: scale(1.1);
-    -moz-transform: scale(1.1);
-    -o-transform: scale(1.1);
-}
-img {
-    transition: transform 0.2s;
-    -webkit-transition: -webkit-transform 0.2s;
-    -moz-transition: -moz-transform 0.2s;
-    -o-transition: -o-transform 0.2s;
-}
-
 # 1. Overview and characteristics 
 
 Fermi Graphic Processing Units (GPUs) feature ```3.0``` billion transistors and a schematic is sketched in Fig. ```1```.
@@ -53,10 +23,17 @@ _DRAM bandwidth_: ```192GB/s```.
 Each SM (see Fig. ```2```) features ```32``` single-precision CUDA cores, ```16``` load/store units, four Special Function Units (SFUs), a ```64KB``` block of high speed on-chip memory (see L1+Shared Memory subsection) and an interface to the L2 cache (see L2 Cache subsection).
 
 
-<figure>
-  <img align="right" src="http://www.geeks3d.com/public/jegx/201001/fermi_gt100_sm.jpg" alt='missing'>
-  <figcaption>Fig.*2. The Fermi SM</figcaption>
-</figure>
+<div style="align: left; text-align:center;">
+    <img src="white.jpg" height="31px" width="200px" />
+    <div class="caption">Some caption text</div>
+</div>
+
+
+<div style="align: left; text-align:center;">
+  <img align="right" src="http://www.geeks3d.com/public/jegx/201001/fermi_gt100_sm.jpg">
+    <div class="caption">Fig.*2. The Fermi SM</div>
+</div>
+
 
 ## 2.A. Load/Store Units
 
