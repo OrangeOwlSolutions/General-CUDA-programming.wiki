@@ -128,7 +128,7 @@ Prior generation GPUs spilled registers directly to DRAM, increasing access late
 Shared memory is accessible by the threads in the same thread block. It provides low-latency access (```10-20``` cycles) and very high bandwidth (```1,600 GB/s```) to moderate amounts of data (such as intermediate results in a series of calculations, one row or column of data for matrix operations, a line of video, etc.). Because the access latency to this memory is also completely predictable, algorithms can be written to interleave loads, calculations, and stores with maximum efficiency.
 
 Algorithms for which data addresses are not known in advance, as physics solvers, ray tracing and sparse matrix multiplication especially benefit from this cache hierarchy level.
-
+For many high-performance applications, shared memory improves performance by allowing threads within a block to cooperate, facilitating extensive reuse of on-chip data, and greatly reducing off-chip traffic. CUDA provides a runtime API that can be used to adjust the amount of shared memory and L1 cache. 
 
 ## 8.D Local memory
 
