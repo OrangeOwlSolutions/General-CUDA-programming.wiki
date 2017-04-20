@@ -4,7 +4,7 @@ Fermi Graphic Processing Units (GPUs) feature ```3.0``` billion transistors and 
 
 ![Fig.*1. The Fermi architecture](https://github.com/OrangeOwlSolutions/General-CUDA-programming/blob/master/fermi_block_diagram.png)
 
-Each Streaming Multiprocessor (SM) is composed by ```32``` CUDA cores (see Section ```2```). 
+It has up to ```512``` cores, each with a fully pipelined integer arithmetic logic unit (ALU) and a floating-point unit (FPU) which execute one integer and one floating-point instruction per clock cycle, respectively. Each Streaming Multiprocessor (SM) is composed by ```32``` CUDA cores (see Section ```2```). 
 A GigaThread globlal scheduler distributes thread blocks to SM thread schedulers and manages the context switches between threads during execution (see Section ```6```). 
 The host interface connects the GPU to the CPU via a PCI-Express v2 bus (peak transfer rate of ```8GB/s```).
 
