@@ -24,7 +24,7 @@ Each SM (see Fig. ```2```) features ```32``` single-precision CUDA cores, ```16`
 
 
 <figure>
-  <img align="right" src="http://www.geeks3d.com/public/jegx/201001/fermi_gt100_sm.jpg">
+  <img align="right" src="http://www.geeks3d.com/public/jegx/201001/fermi_gt100_sm.jpg" alt='missing'>
   <figcaption>Fig.*2. The Fermi SM</figcaption>
 </figure>
 
