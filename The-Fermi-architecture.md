@@ -71,7 +71,11 @@ This is a relevant point since prior generation GPUs flushed subnormal operands 
 
 The Fermi architecture uses a two-level, distributed thread scheduler. 
 
-The GigaThread engine schedules thread blocks to various SMs, while at the SM level, each warp scheduler distributes warps of 32 threads to its execution units.
+The GigaThread engine distributes thread blocks to the various schedulers of the SMs, while at the SM level, each warp scheduler distributes warps of ```32``` threads to its execution units.
+
+Each SM features two warp schedulers and two instruction dispatch units. When a thread block is assigned to an SM, all threads in a thread block are divided into warps. The two warp schedulers select two warps and issue one instruction from each warp to a group of ```16``` CUDA cores, ```16``` load/store units, or ```4``` special function units. The Fermi architecture, compute capability ```2.x```, can simultaneously handle ```48``` warps per SM for a total of ```1,536``` threads resident in a single SM at a time.
+
+Fermi also supports concurrent kernel execution: multiple kernels launched from the same application context executing on the same GPU at the same time. Concurrent kernel execution allows programs that execute a number of small kernels to fully utilize the GPU.
 
 Each SM can issue instructions consuming any two of the four green execution columns shown in the schematic Fig. ```6```. For example, the SM can mix ```16``` operations from the ```16``` first column cores with ```16``` operations from the ```16``` second column cores, or ```16``` operations from the load/store units with four from SFUs, or any other combinations the program specifies. 
 
@@ -108,11 +112,15 @@ Register files, shared memories, L1 caches, L2 cache, and DRAM memory are Error 
 
 ![Fig.*9. The Fermi memory hierarchy.](http:\\sss.sss)
 
-## 8.A Registers
+## 8.A Load/Store Units
+
+Each multiprocessor has ```16``` load/store units, allowing source and destination addresses to be calculated for ```16``` threads (a half-warp) per clock cycle. 
+
+## 8.B Registers
 
 Each SM has ```32KB``` of registers. Each thread has access to its own registers and not those of other threads. The maximum number of registers that can be used by a CUDA kernel is ```63```. The number of available registers degrades gracefully from ```63``` to ```21``` as the workload (and hence resource requirements) increases by number of threads. Registers have a very high bandwidth: about ```8,000 GB/s```.
 
-## 8.B L1 + Shared Memory
+## 8.C L1 + Shared Memory
 
 On-chip memory that can be used either to cache data for individual threads (register spilling/L1 cache) and/or to share data among several threads (shared memory). 
 This ```64 KB``` memory can be configured as either ```48 KB``` of shared memory with ```16 KB``` of L1 cache, or ```16 KB``` of shared memory with ```48 KB``` of L1 cache.
@@ -122,7 +130,7 @@ Shared memory is accessible by the threads in the same thread block. It provides
 Algorithms for which data addresses are not known in advance, as physics solvers, ray tracing and sparse matrix multiplication especially benefit from this cache hierarchy level.
 
 
-## 8.C. Local memory
+## 8.D Local memory
 
 Local memory is meant as a memory location used to hold “spilled” registers. Register spilling occurs when a thread block requires more register storage than is available on an SM. Pre-Fermi GPUs spilled registers to global memory, causing a dramatic drop in performance. Compute ```>=2.0``` devices spill registers to the L1 cache, which minimizes the performance impact of register spills. Register spilling increases the importance of the L1 cache. Pressure from register spilling and the stack (which consume L1 storage) can increase the cache miss rate by data eviction.
 Local memory is used only for some automatic variables (which are declared in the device code without any of the ```__device__```, ```__shared__```, or ```__constant__``` qualifiers). Generally, an automatic variable resides in a register except for the following:
@@ -130,18 +138,18 @@ Local memory is used only for some automatic variables (which are declared in th
 * Large structures or arrays that would consume too much register space;
 Any variable the compiler decides to spill to local memory when a kernel uses more registers than are available on the SM. The nvcc compiler reports total local memory usage per kernel (lmem) when compiling with the ```–ptxas-options=-v``` option.
 
-## 8.D L2 cache
+## 8.E L2 cache
 
 ```768 KB``` unified L2 cache, shared among the ```16 SMs```, that services all load and store from/to global memory, including copies to/from CPU host, and also texture requests. As an example, if one copies ```512KB``` from CPU to GPU, those data will reside both in the global memory and in L2; a kernel needing those data immediately after the CPU->GPU copy will find them in L2. The L2 cache is thus the memory where the SMs can exchange the data with high speed.
 The L2 cache subsystem also implements atomic operations, used for managing access to data that must be shared across thread blocks or even kernels. 
 
 Filter and convolution kernels that require multiple SMs to read the same data benefit from this cache hierarchy level.
 
-## 8.D Global memory
+## 8.F Global memory
 
 Accessible by all threads as well as host (CPU). High latency (```400-800``` cycles).
 
-## 8.E Error Correcting Code
+## 8.G Error Correcting Code
 
 The Fermi architecture supports the Error Correcting Code (ECC) based protection of data in memory. ECC was requested by GPU computing users to enhance data integrity in high performance computing environments. ECC is a highly desired feature in areas such as medical imaging and large-scale cluster computing.
 Naturally occurring radiation can cause a bit stored in memory to be altered, resulting in a soft error. ECC technology detects and corrects single-bit soft errors before they affect the system. Because the probability of such radiation induced errors increase linearly with the number of installed systems, ECC is an essential requirement in large cluster installations.
