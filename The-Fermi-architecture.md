@@ -23,6 +23,15 @@ _DRAM bandwidth_: ```192GB/s```.
 Each SM (see Fig. ```2```) features ```32``` single-precision CUDA cores, ```16``` load/store units, four Special Function Units (SFUs), a ```64KB``` block of high speed on-chip memory (see L1+Shared Memory subsection) and an interface to the L2 cache (see L2 Cache subsection).
 
 <img align="right" src="http://www.geeks3d.com/public/jegx/201001/fermi_gt100_sm.jpg">
+#container {
+    height:100px;
+    line-height:100px;
+}
+
+#container img {
+    vertical-align:middle;
+    max-height:100%;
+}
 
 ## 2.A. Load/Store Units
 
