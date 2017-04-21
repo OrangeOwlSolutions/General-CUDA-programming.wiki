@@ -20,12 +20,11 @@ _DRAM bandwidth_: ```192GB/s```.
 
 # 2. Streaming Multiprocessor (SM)
 
-Each SM features ```32``` single-precision CUDA cores, ```16``` load/store units, ```4``` Special Function Units (SFUs), a ```64KB``` block of high speed on-chip memory and an interface to the L2 cache.
-
 <div style="text-align:center">
-<img align="right" src="http://www.geeks3d.com/public/jegx/201001/fermi_gt100_sm.jpg" alt="Smiley face" width="40%" height="40%">
-Fig.*2. The Fermi SM.
+<img align="right" src="http://www.geeks3d.com/public/jegx/201001/fermi_gt100_sm.jpg" width="40%" height="40%">
 </div>
+
+Each SM features ```32``` single-precision CUDA cores, ```16``` load/store units, ```4``` Special Function Units (SFUs), a ```64KB``` block of high speed on-chip memory and an interface to the L2 cache.
 
 ## 2.A. Load/Store Units
 
