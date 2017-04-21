@@ -41,12 +41,10 @@ Each SFU can execute one intrinsic instruction per thread per clock cycle so tha
 # 3. CUDA core
 
 <div style="text-align:center">
-<img align="right" src="http://images.anandtech.com/doci/7793/cudacore.jpg" width="100%" height="100%">
+<img align="right" src="http://images.anandtech.com/doci/7793/cudacore.jpg" width="50%" height="50%">
 </div>
 
 A CUDA core handles integer and floating point operations (see Fig. ```3```).
-
-![Fig.*3. The Fermi core.](http://images.anandtech.com/doci/7793/cudacore.jpg)
 
 ## 3.A. Integer Arithmetic Logic Unit (ALU)
 
