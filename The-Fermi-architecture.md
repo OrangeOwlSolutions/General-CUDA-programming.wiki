@@ -122,7 +122,9 @@ Switching from one application to another takes just ```25``` microseconds. This
 L1 cache per SM and unified L2 cache that services all operations (load, store and texture).
 Register files, shared memories, L1 caches, L2 cache, and DRAM memory are Error Correcting Code (see subsection on the Error Correcting Code) protected.
 
-![Fig.*9. The Fermi memory hierarchy.](http:\\sss.sss)
+<div style="text-align:center">
+<img align="right" src="http://www.orangeowlsolutions.com/5d45f44/oos/wp-content/uploads/2013/03/Fig9.png" width="60%" height="60%">
+</div>
 
 ## 8.A Load/Store Units
 
