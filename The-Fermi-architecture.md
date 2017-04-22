@@ -60,9 +60,13 @@ Fused Multiply-Add (FMA) performs Multiply-Add (MAD) operations (i.e., ```A*B+C`
 Prior GPUs accelerated these calculations with the MAD instruction (multiplication with truncation, followed by an addition with round-to-nearest even) that allowed both operations to be performed in a single clock. 
 A FMA counts as two operations when estimating performance, resulting in a peak performance rate of ```1024``` operations per clock (```32 cores x 16 SM x 2 operations```).
 
-![Fig.*4. Multiply-Add (MAD) instruction.](http://www.orangeowlsolutions.com/5d45f44/oos/wp-content/uploads/2013/03/Fig4.png)
+<div style="text-align:center">
+<img align="right" src="http://www.orangeowlsolutions.com/5d45f44/oos/wp-content/uploads/2013/03/Fig4.png" width="40%" height="40%">
+</div>
 
-![Fig.*5. Fused Multiply-Add (FMA) instruction.](http://www.orangeowlsolutions.com/5d45f44/oos/wp-content/uploads/2013/03/Fig5.png)
+<div style="text-align:center">
+<img align="right" src="http://www.orangeowlsolutions.com/5d45f44/oos/wp-content/uploads/2013/03/Fig5.png" width="40%" height="40%">
+</div>
 
 # 5. Rounding and subnormal numbers
 
