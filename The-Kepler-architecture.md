@@ -92,6 +92,10 @@ Besides making programs easier to be created, by providing the flexibility to ad
 
 The classical example illustrating when dynamic parallelism could be of interest is performing a numerical simulation requiring a non-uniform computational grid with mesh refinements in the regions with higher spatial changes. With previous architectures, the alternative was using a uniformly coarse grid to prevent requiring too many GPU resources or a uniformly fine grid to capture all the features of the solution. However, these possibilities were connected to a risk of missing simulation features or spending to many resources of regions of faint interest. With dynamic parallelism, the grid resolution can be dynamically determined at runtime. Although this would be accomplished even using a sequence of CPU-launched kernels, dynamic parallelism makes programming much simpler in this case and reduces interruptions of the CPU and host-device data transfers.
 
+<div style="text-align:center">
+<img align="right" src="http://www.nvidia.com/content/kepler-compute-architecture/images/emeai/large-video-dynamic-parallelism-2-en.jpg" width="100%" height="100%">
+</div>
+
 # 11. Hyper-Q
 
 Hyper-Q enables more concurrency on the GPU, thereby maximizing GPU utilization, reducing CPU idle times and increasing overall performance.
