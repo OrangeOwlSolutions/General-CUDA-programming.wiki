@@ -77,6 +77,10 @@ This is a relevant point since prior generation GPUs flushed subnormal operands 
 
 # 6. Warp scheduling 
 
+<div style="text-align:center">
+<img align="right" src="https://github.com/OrangeOwlSolutions/General-CUDA-programming/blob/master/Images/Warp_scheduling_v1.png" width="60%" height="60%">
+</div>
+
 The Fermi architecture uses a two-level, distributed thread scheduler. 
 
 The GigaThread engine distributes thread blocks to the various schedulers of the SMs, while at the SM level, each warp scheduler distributes warps of ```32``` threads to the SM execution units.
