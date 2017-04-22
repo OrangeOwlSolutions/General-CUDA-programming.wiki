@@ -56,17 +56,17 @@ Implements the new IEEE 754-2008 floating-point standard, providing the fused mu
 
 # 4. Fused Multiply-Add
 
+<div style="text-align:center">
+<img align="right" src="http://www.orangeowlsolutions.com/5d45f44/oos/wp-content/uploads/2013/03/Fig4.png" width="50%" height="50%">
+</div>
+
+<div style="text-align:center">
+<img align="right" src="http://www.orangeowlsolutions.com/5d45f44/oos/wp-content/uploads/2013/03/Fig5.png" width="50%" height="50%">
+</div>
+
 Fused Multiply-Add (FMA) performs Multiply-Add (MAD) operations (i.e., ```A*B+C```) with a single final rounding step, with no loss of precision in the addition, for both ```32-bit``` single-precision and ```64-bit``` double-precision floating point numbers. FMA improves the accuracy upon MAD by retaining full precision in the intermediate stage. In Fermi, this intermediate result carries a full ```106-bit``` mantissa; in fact, ```161 bits``` of precision are maintained during the add operation to handle worst-case denormalized numbers before the final double-precision result is computed.
 Prior GPUs accelerated these calculations with the MAD instruction (multiplication with truncation, followed by an addition with round-to-nearest even) that allowed both operations to be performed in a single clock. 
 A FMA counts as two operations when estimating performance, resulting in a peak performance rate of ```1024``` operations per clock (```32 cores x 16 SM x 2 operations```).
-
-<div style="text-align:center">
-<img align="right" src="http://www.orangeowlsolutions.com/5d45f44/oos/wp-content/uploads/2013/03/Fig4.png" width="40%" height="40%">
-</div>
-
-<div style="text-align:center">
-<img align="right" src="http://www.orangeowlsolutions.com/5d45f44/oos/wp-content/uploads/2013/03/Fig5.png" width="40%" height="40%">
-</div>
 
 # 5. Rounding and subnormal numbers
 
