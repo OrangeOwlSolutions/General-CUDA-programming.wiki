@@ -93,13 +93,9 @@ Each SM can issue instructions consuming any two of the four green execution col
 
 Note that ```64-bit``` floating point operations consume both the first two execution columns. This implies that an SM can issue up to ```32``` single-precision (```32-bit```) floating point operations or 16 double-precision (```64-bit```) floating point operations at a time. 
 
-![Fig. 6. Relevant to warp scheduling.](https://upload.wikimedia.org/wikipedia/commons/1/1d/Fermi.svg)
-
 <div style="text-align:center">
 <img align="right" src="https://github.com/OrangeOwlSolutions/General-CUDA-programming/blob/master/Images/Warp_scheduling_v1.png" width="60%" height="60%">
 </div>
-
-
 
 ## 6.A Dual Warp Scheduler
 
