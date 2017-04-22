@@ -81,11 +81,11 @@ The Fermi architecture uses a two-level, distributed thread scheduler.
 
 The GigaThread engine distributes thread blocks to the various schedulers of the SMs, while at the SM level, each warp scheduler distributes warps of ```32``` threads to the SM execution units.
 
+Each SM features two warp schedulers and two instruction dispatch units. When a thread block is assigned to an SM, all threads in a thread block are divided into warps. The two warp schedulers select two warps and issue one instruction from each warp to a group of ```16``` CUDA cores, ```16``` load/store units, or ```4``` special function units. The Fermi architecture, compute capability ```2.x```, can simultaneously handle ```48``` warps per SM for a total of ```1,536``` threads resident in a single SM at a time.
+
 <div style="text-align:center">
 <img align="right" src="http://www.orangeowlsolutions.com/5d45f44/oos/wp-content/uploads/2013/03/Fig6.png" width="60%" height="60%">
 </div>
-
-Each SM features two warp schedulers and two instruction dispatch units. When a thread block is assigned to an SM, all threads in a thread block are divided into warps. The two warp schedulers select two warps and issue one instruction from each warp to a group of ```16``` CUDA cores, ```16``` load/store units, or ```4``` special function units. The Fermi architecture, compute capability ```2.x```, can simultaneously handle ```48``` warps per SM for a total of ```1,536``` threads resident in a single SM at a time.
 
 Fermi also supports concurrent kernel execution: multiple kernels launched from the same application context can be executed on the same GPU at the same time. Concurrent kernel execution allows programs that execute a number of small kernels to fully utilize the GPU.
 
