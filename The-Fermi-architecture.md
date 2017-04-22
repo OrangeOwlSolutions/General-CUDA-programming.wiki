@@ -123,7 +123,7 @@ L1 cache per SM and unified L2 cache that services all operations (load, store a
 Register files, shared memories, L1 caches, L2 cache, and DRAM memory are Error Correcting Code (see subsection on the Error Correcting Code) protected.
 
 <div style="text-align:center">
-<img align="right" src="http://www.orangeowlsolutions.com/5d45f44/oos/wp-content/uploads/2013/03/Fig9.png" width="60%" height="60%">
+<img align="right" src="http://www.orangeowlsolutions.com/5d45f44/oos/wp-content/uploads/2013/03/Fig9.png" width="80%" height="80%">
 </div>
 
 ## 8.A Load/Store Units
