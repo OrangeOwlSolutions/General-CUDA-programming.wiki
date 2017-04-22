@@ -28,3 +28,7 @@ Each SM, addressed to as SMX in Kepler, features ```192``` single-precision CUDA
 One of the design targets of Kepler was significantly increasing the double precision performance, since double precision arithmetics is crucial for many computational applications. 
 
 Each SMX has ```8``` times the number of SFUs of the Fermi architecture. 
+
+<div style="text-align:center">
+<img align="right" src="http://www.altimesh.com/Content/Images/NVIDIA-Kepler-SMX.png" width="100%" height="100%">
+</div>
