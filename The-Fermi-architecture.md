@@ -106,7 +106,7 @@ Most instructions can be dual issued: two integer instructions, two floating ins
 Double precision instructions do not support dual dispatch with any other operation.
 
 <div style="text-align:center">
-<img align="right" src="https://github.com/OrangeOwlSolutions/General-CUDA-programming/blob/master/Images/Warp_scheduling_v2.png" width="60%" height="60%">
+<img align="right" src="http://www.orangeowlsolutions.com/5d45f44/oos/wp-content/uploads/2013/03/Fig8.png" width="60%" height="60%">
 </div>
 
 In each cycle, a total of ```32``` instructions can be dispatched from one or two warps to these blocks. It takes two cycles for the ```32``` instructions in each warp to execute on the cores or load/store units. A warp of ```32``` special-function instructions is issued in a single cycle but takes eight cycles to complete on the four SFUs.
