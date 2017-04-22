@@ -96,7 +96,7 @@ Note that ```64-bit``` floating point operations consume both the first two exec
 ## 6.A Dual Warp Scheduler
 
 <div style="text-align:center">
-<img align="right" src="https://github.com/OrangeOwlSolutions/General-CUDA-programming/blob/master/Images/Warp_scheduling_v1.png" width="60%" height="60%">
+<img align="right" src="http://pcper.com/images/reviews/789/05.jpg" width="60%" height="60%">
 </div>
 
 Threads are scheduled in groups of ```32``` threads called warps. Each SM features two warp schedulers and two instruction dispatch units, allowing two warps to be issued and executed concurrently. The dual warp scheduler selects two warps, and issues one instruction from each warp to a group of ```16``` cores, ```16``` load/store units, or ```4``` SFUs.
