@@ -1,5 +1,7 @@
 # 1. Overview and characteristics 
 
+<p style="text-align:justify;">
+
 Fermi Graphic Processing Units (GPUs) feature ```3.0``` billion transistors.
 
 ![Fig.*1. The Fermi architecture](https://github.com/OrangeOwlSolutions/General-CUDA-programming/blob/master/fermi_block_diagram.png)
@@ -187,3 +189,5 @@ Register files, shared memories, L1 cache, L2 cache and DRAM memory are protecte
 [6] R. Farber, "CUDA Application Design and Development," Morgan Kaufmann, 2011.
 
 [7] [P. Micikevicius, "Local Memory and Register Spilling"](http://on-demand.gputechconf.com/gtc-express/2011/presentations/register_spilling.pdf)
+
+</p>
