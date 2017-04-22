@@ -82,6 +82,10 @@ Finally, the read-only data cache performs error correction through parity check
 
 One of the goals of Kepler has been to simplify programmability.  With dynamic parallelism, kernels can invoke other kernels and so they have the capability to independently launch additional workloads as needed at runtime without returning control to the host, so freeing the CPU for other tasks, or communicating with the host with possible data exchanges. 
 
+<div style="text-align:center">
+<img align="right" src="http://cdn-ak.f.st-hatena.com/images/fotolife/k/kaigai/20160206/20160206172259.png" width="100%" height="100%">
+</div>
+
 Dynamic parallelism broadens the range of applications that can benefit of GPU acceleration since small and medium sized parallel workloads can be launched dynamically where it was too expensive to do so before. It also enables setting up and optimizing recursive and data-dependent execution patterns.
 
 Besides making programs easier to be created, by providing the flexibility to adapt to the amount and form of parallelism during execution, a wider range of parallel work kinds can be exposed and a more efficient use of the GPU can be made as a computation evolves. This capability allows less‐structured, more complex tasks to run easily and effectively, enabling larger portions of an application to run entirely on the GPU.
