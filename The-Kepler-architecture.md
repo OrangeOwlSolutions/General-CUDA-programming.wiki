@@ -100,4 +100,13 @@ The classical example illustrating when dynamic parallelism could be of interest
 
 Hyper-Q enables more concurrency on the GPU, thereby maximizing GPU utilization, reducing CPU idle times and increasing overall performance.
 
+<div style="text-align:center">
+<img align="right" src="https://blogs.nvidia.com/wp-content/uploads/2012/08/Hyper-Q.png" width="100%" height="100%">
+</div>
+
 Hyper‐Q enables multiple CPU cores to launch work on a single GPU simultaneously, thereby increasing GPU utilization and reducing CPU idle times. Hyper‐Q increases the total number of connections (work queues) between the host and the GPU by allowing ```32``` simultaneous connections, which is much more if compared to the single connection available with Fermi. Applications that were previously limited by false dependencies, thereby limiting achieved GPU utilization, can see performance improvements, in principle, up to a ```32x``` without changing any existing code.
+
+<div style="text-align:center">
+<img align="right" src="http://images.anandtech.com/doci/6446/HyperQ.png" width="100%" height="100%">
+</div>
+
