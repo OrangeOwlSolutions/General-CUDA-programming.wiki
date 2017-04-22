@@ -10,4 +10,9 @@ The Kepler architecture is the penultimate NVIDIA architecture introduced in ear
 * Hyper-Q.
  
 As a result, the ```K20X``` is able to offer more than ```1 TFLOPS``` of peak double-precision computing power with ```3``` times the performance per watt compared to Fermi designs.
+
 In the sequel, its description is incremental against Fermi.
+
+<div style="text-align:center">
+<img align="right" src="https://github.com/OrangeOwlSolutions/General-CUDA-programming/blob/master/Images/Kepler.png" width="40%" height="40%">
+</div>
