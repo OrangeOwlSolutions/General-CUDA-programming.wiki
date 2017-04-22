@@ -1,6 +1,6 @@
-# Overview and characteristics
+# 1. Overview and characteristics
 
-The Kepler architecture is the penultimate NVIDIA architecture introduced in early ```2102```. It features ```7.1``` billion transistors and its principal design goals were improving, over Fermi, power efficiency, simplify parallel program design and increase the double precision performance. In particular, the important innovations of such an architecture have been: 
+The Kepler architecture is the third to last NVIDIA architecture introduced in early ```2102```. It features ```7.1``` billion transistors and its principal design goals were improving, over Fermi, power efficiency, simplify parallel program design and increase the double precision performance. In particular, the important innovations of such an architecture have been:
 
 * enhanced SMs;
 * additional caching capabilities;
@@ -9,10 +9,22 @@ The Kepler architecture is the penultimate NVIDIA architecture introduced in ear
 * Dynamic Parallelism;
 * Hyper-Q.
  
-As a result, the ```K20X``` is able to offer more than ```1 TFLOPS``` of peak double-precision computing power with ```3``` times the performance per watt compared to Fermi designs.
+As a result, the K20X is able to offer more than ```1 TFLOPS``` of peak double-precision computing power with ```3``` times the performance per Watt compared to Fermi designs.
 
-In the sequel, its description is incremental against Fermi.
+In the sequel, its description is incremental against Fermi. Please, have a look at [The Fermi architecture](https://github.com/OrangeOwlSolutions/General-CUDA-programming/wiki/The-Fermi-architecture) article.
 
 <div style="text-align:center">
 <img align="right" src="https://github.com/OrangeOwlSolutions/General-CUDA-programming/blob/master/Images/Kepler.png" width="100%" height="100%">
 </div>
+
+# 2. Power efficiency
+
+Cores running at a high clock rate enable achieving a high throughput, but are demanding in terms of power. To improve the performance per Watt, Kepler uses a slower, and thus less power consuming, clock. The computational performance loss of a slower clock is compensated by a larger number of cores. The Kepler architecture introduces also a feature called “GPU Boost” that dynamically increases the clock speed to improve performance. 
+
+# 3. Streaming Multiprocessor (SMX)
+
+Each SM, addressed to as SMX in Kepler, features ```192``` single-precision CUDA cores, ```64``` double-precision units, ```32``` SFUs and ```32``` load/store units. Kepler supports the full ```IEEE 754‐2008``` compliant single‐ and double‐precision arithmetics as in Fermi, including FMA operation. A Kepler GPU features ```15``` (or ```13```, or ```14```, depending on the model) SMXs and six ```64‐bit``` memory controllers. In particular, the above figure illustrates the Kepler ```K20X``` chip block diagram, containing ```15``` streaming multiprocessors (SMs) and six ```64-bit``` memory controllers.
+
+One of the design targets of Kepler was significantly increasing the double precision performance, since double precision arithmetics is crucial for many computational applications. 
+
+Each SMX has ```8``` times the number of SFUs of the Fermi architecture. 
