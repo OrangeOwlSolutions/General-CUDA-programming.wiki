@@ -32,3 +32,9 @@ Each SMX has ```8``` times the number of SFUs of the Fermi architecture.
 <div style="text-align:center">
 <img align="right" src="http://www.altimesh.com/Content/Images/NVIDIA-Kepler-SMX.png" width="100%" height="100%">
 </div>
+
+# 4. Quad warp scheduler
+
+As in Fermi, a warp consists of ```32``` parallel threads. 
+
+Each SMX has four warp schedulers, each with dual instruction dispatch unit. Overall, eight instruction dispatch units allow four warps to be executed concurrently. The quad warp scheduler selects four warps, and two independent instructions per warp can be forwarded per cycle. Unlike Fermi, the Kepler architecture allows double precision instructions to be paired with other instructions. The Kepler ```K20X``` architecture (compute capability ```3.5```) can schedule ```64``` warps per SM for a total of ```2,048``` threads resident in a single SM at a time. Of those ```64``` warps, only ```4``` will run concurrently.
