@@ -110,3 +110,11 @@ Hyper‐Q enables multiple CPU cores to launch work on a single GPU simultaneous
 <img align="right" src="http://images.anandtech.com/doci/6446/HyperQ.png" width="100%" height="100%">
 </div>
 
+# 9. References
+
+[1] [NVIDIA’s Next Generation CUDA Compute Architecture: Kepler TM GK110](https://www.nvidia.com/content/PDF/kepler/NVIDIA-Kepler-GK110-Architecture-Whitepaper.pdf)
+
+[2] NVIDIA Kepler GK110 Next-generation CUDA compute 
+https://www.nvidia.com/content/PDF/kepler/NV_DS_Tesla_KCompute_Arch_May_2012_LR.pdf
+
+[3] Dynamic parallelism in CUDA http://developer.download.nvidia.com/assets/cuda/files/CUDADownloads/TechBrief_Dynamic_Parallelism_in_CUDA.pdf
