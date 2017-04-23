@@ -10,7 +10,7 @@ Concerning performance, occupancy is the same or better on SMM than on SMX, inst
 
 Maxwell exploits and extends the same CUDA programming model as in Fermi and Kepler so that applications meeting the best practices for those architectures should typically run fast on Maxwell without code changes.
 
-Below, the main features of Maxwell are exposed. The illustration is incremental against Fermi and Kepler. 
+Below, the main features of Maxwell are exposed. The illustration is incremental against Kepler. Please, have a look at [The Kepler architecture](https://github.com/OrangeOwlSolutions/General-CUDA-programming/wiki/The-Kepler-architecture) article.
 
 # 2. Streaming Multiprocessor (SMM)
 
