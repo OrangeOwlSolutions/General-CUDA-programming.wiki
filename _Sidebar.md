@@ -1,5 +1,7 @@
 # Architectures
 
-[The Fermi Architecture](https://github.com/OrangeOwlSolutions/General-CUDA-programming/wiki/The-Fermi-architecture)
+[The Fermi architecture](https://github.com/OrangeOwlSolutions/General-CUDA-programming/wiki/The-Fermi-architecture)
 
-[The Kepler Architecture](https://github.com/OrangeOwlSolutions/General-CUDA-programming/wiki/The-Kepler-architecture)
+[The Kepler architecture](https://github.com/OrangeOwlSolutions/General-CUDA-programming/wiki/The-Kepler-architecture)
+
+[The Maxwell architecture](https://github.com/OrangeOwlSolutions/General-CUDA-programming/wiki/The-Maxwell-architecture)
