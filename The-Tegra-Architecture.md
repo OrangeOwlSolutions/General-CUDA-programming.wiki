@@ -18,3 +18,13 @@ Tegra K1 is available in two versions, one using a ```32-bit``` quad-core, 4-PLU
 <div style="text-align:center">
 <img align="right" src="https://www.notebookcheck.net/uploads/tx_nbc2/tegra5_function_blocks.png" width="98%" height="98%">
 </div>
+
+# 2. Power optimized Kepler, the heart of Tegra
+
+The GPU in Tegra K1 is constructed from the same Kepler architecture which is used in higher-end systems, like desktop and laptop PCs, as well as in workstations and in some of the world’s fastest supercomputers. However, while Kepler GPUs in high-end systems include up to ```2880``` single-precision floating point CUDA cores and consume a few hundred Watts, the Kepler GPUs in Tegra K1 consist of ```192``` CUDA cores and consume less than two Watts. Nevertheless, Tegra K1 Kepler GPUs have more cores than many state-of-the-art GPUs of just a few years ago.
+
+Kepler GPUs in Tegra K1 also include a number of optimizations for mobile system usage to save power. For example:
+
+1. large unified L2 cache that significantly decreases accesses to power hungry off-chip memory;
+2. low level optimizations to reduce both idle and dynamic power consumption; such optimizations identify blocks of the GPU core that are idle, and turn off both clock and voltages sources to reduce idle power consumption of these blocks;
+3. optimized routing of data paths and interconnects.
