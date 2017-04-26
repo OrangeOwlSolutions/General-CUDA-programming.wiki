@@ -16,5 +16,5 @@ Responding to the growing performance needs of mobile platforms requires using a
 Tegra K1 is available in two versions, one using a ```32-bit``` quad-core, 4-PLUS-1 ARM Cortex A15 CPU and one using a NVIDIA ```64-bit``` dual Super Core CPU, codenamed “Denver”, and based on the ARMv8 architecture, which brings the energy efficiency of ARM processors to ```64-bit``` computing.
 
 <div style="text-align:center">
-<img align="right" src="https://www.notebookcheck.net/uploads/tx_nbc2/tegra5_function_blocks.png" width="100%" height="100%">
+<img align="right" src="https://www.notebookcheck.net/uploads/tx_nbc2/tegra5_function_blocks.png" width="98%" height="98%">
 </div>
