@@ -32,3 +32,7 @@ Kepler GPUs in Tegra K1 also include a number of optimizations for mobile system
 <div style="text-align:center">
 <img align="right" src="http://www.tomshw.it/files/2014/01/immagini_contenuti/52189/tegra-k1-smx_t.jpg" width="98%" height="98%">
 </div>
+
+# 3. References
+
+[1] [NVIDIA Tegra K1 Whitepaper](https://www.nvidia.com/content/PDF/tegra_white_papers/tegra-K1-whitepaper.pdf)
