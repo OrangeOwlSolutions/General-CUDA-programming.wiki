@@ -1,3 +1,0 @@
-# Architectures
-
-The Fermi architecture
