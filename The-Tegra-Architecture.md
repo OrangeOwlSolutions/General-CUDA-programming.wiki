@@ -28,3 +28,7 @@ Kepler GPUs in Tegra K1 also include a number of optimizations for mobile system
 1. large unified L2 cache that significantly decreases accesses to power hungry off-chip memory;
 2. low level optimizations to reduce both idle and dynamic power consumption; such optimizations identify blocks of the GPU core that are idle, and turn off both clock and voltages sources to reduce idle power consumption of these blocks;
 3. optimized routing of data paths and interconnects.
+
+<div style="text-align:center">
+<img align="right" src="http://www.tomshw.it/files/2014/01/immagini_contenuti/52189/tegra-k1-smx_t.jpg" width="98%" height="98%">
+</div>
