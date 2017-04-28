@@ -38,3 +38,5 @@ The access to elements of a 2D matrix allocated by ```cudaMallocPitch``` can be 
 	}
 
 In such an example, ```tidx``` and ```tidy``` are used as column and row indices, respectively (remember that, in CUDA, ```x```-threads span the columns and ```y```-threads span the rows to favor coalescence). The pointer to the first element of a row is calculated by offsetting the initial pointer ```devPtr``` by the row length ```tidy * pitch``` in bytes (```char *``` is a pointer to bytes and ```sizeof(char)``` is ```1``` byte), where the length of each row is computed by using the pitch information.
+
+At [```cudaMallocPitch_and_cudaMemcpy2D.cu```](https://github.com/OrangeOwlSolutions/General-CUDA-programming/blob/master/cudaMallocPitch_and_cudaMemcpy2D.cu), we provide a fully worked example to show these concepts.
