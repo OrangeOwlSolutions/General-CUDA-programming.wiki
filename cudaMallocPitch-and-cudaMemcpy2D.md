@@ -48,10 +48,12 @@ The final question regards whether the use of pitched memory allocation, i.e., m
 The code at [```cudaMallocPitch_performance.cu```](https://github.com/OrangeOwlSolutions/General-CUDA-programming/blob/master/cudaMallocPitch_performance.cu) provides a performance testbench between the uses of non-pitched and pitched memories. In particular, the code performs the summation between three (non-pitched or pitched) matrices. The reason for dealing with three matrices is the need to highlight memory transactions as compared to computation, so to highlight the differences between non-pitched and pitched allocations. Below are the timing results for a ```GTX 960``` card and a ```GT 920M``` cards.
 
 **GTX 960**
+
     Non-pitched    - Time = 3.242208; Memory = 65320000 bytes
     Pitched        - Time = 3.150944;  Memory = 65433600 bytes
 
 **GT 920M**
+
     Non-pitched    - Time = 20.496799; Memory = 65320000 bytes
     Pitched        - Time = 20.418560; Memory = 65433600 bytes
 
