@@ -14,7 +14,10 @@ Giving the hardware a proper amount of work to do by a careful choice of the thr
 
 Suppose that you own and are the only employee of a pizzeria. In the GPU language, the pizzeria is served by a single thread (yourself). The single pizzeria thread does the following operations:
 
-1. he receives the order ![Pizza_order](http://www.crustandcrumble.com/s/cc_images/cache_946189525.jpg?t=1447296741 | width=100);
+1. he receives the order 
+<img src="http://www.crustandcrumble.com/s/cc_images/cache_946189525.jpg?t=1447296741" width="200" height="400" />
+
+![Pizza_order](http://www.crustandcrumble.com/s/cc_images/cache_946189525.jpg?t=1447296741 | width=100);
 2. he prepares the pizza;
 3. he delivers the pizza;
 4. he is ready to receive the next order;
