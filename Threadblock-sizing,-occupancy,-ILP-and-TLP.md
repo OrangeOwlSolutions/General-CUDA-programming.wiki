@@ -10,4 +10,11 @@ Typical latencies are ```≈20``` cycles for arithmetic; ```400+``` cycles for m
 
 Giving the hardware a proper amount of work to do by a careful choice of the threadblock size helps hiding the latency and improving the throughput. Typically it is required to maximize the occupancy.
 
+# Pizza delivery example
 
+Suppose that you own and are the only employee of a pizzeria. In the GPU language, the pizzeria is served by a single thread (yourself). The single pizzeria thread does the following operations:
+
+1. he receives the order;
+2. he prepares the pizza;
+3. he delivers the pizza;
+4. he is ready to receive the next order;
