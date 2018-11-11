@@ -22,7 +22,7 @@ where
 * ```devPitch``` and ```hostPitch``` are ```size_t``` input variables denoting the length, in bytes, of the padded rows for the device and host memory spaces, respectively;
 * ```Nrows``` and ```Ncols``` are ```size_t``` input variables representing the matrix size.
 
-Note that ```cudaMemcpy2D``` allows also for pitched memory allocation on the host side. If the host memory has no pitch, then ```hostPtr = Ncols * sizeof(float)```. Furthermore, ```cudaMemcpy2D``` is bidirectional. For the above example, we are copying data from host to device. If we want to copy data from device to host, then the above line changes to
+Note that ```cudaMemcpy2D``` allows also for pitched memory allocation on the host side. If the host memory has no pitch, then ```hostPitch = Ncols * sizeof(float)```. Furthermore, ```cudaMemcpy2D``` is bidirectional. For the above example, we are copying data from host to device. If we want to copy data from device to host, then the above line changes to
 
     cudaMemcpy2D(hostPtr, hostPitch, devPtr, devPitch, Ncols * sizeof(float), Nrows, cudaMemcpyDeviceToHost)
 
